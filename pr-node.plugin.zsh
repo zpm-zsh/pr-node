@@ -7,6 +7,7 @@
 : ${PR_NODE_MIN_WIDTH:=100}
 
 if (( $+functions[zpm] )); then
+  zpm load zpm-zsh/colors
   zpm load zpm-zsh/helpers
 fi
 

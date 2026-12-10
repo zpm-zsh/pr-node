@@ -39,14 +39,14 @@
       "description": "Inside a Node.js project: symbol and version in green.",
       "sample": [
         {
-          "text": " {PR_NODE_SYMBOL}",
+          "text": "{PR_NODE_SYMBOL}",
           "style": [
             "green",
             "bold"
           ]
         },
         {
-          "text": " 22.11.0",
+          "text": "22.11.0",
           "style": [
             "green",
             "bold"

@@ -8,6 +8,15 @@ Plugin creates a global variable with NodeJS information that can be displayed i
 PROMPT='$pr_node ...REST OF PROMPT'
 ```
 
+## Settings
+
+Set these before the prompt is drawn; they are read on every prompt.
+
+| Variable | Default | Description |
+|---|---|---|
+| `PR_NODE_SYMBOL` | `󰎙` | Symbol before the Node.js version |
+| `PR_NODE_MIN_WIDTH` | `100` | Hide the segment below this many columns |
+
 ## Installation
 
 ### This plugin depends on [zsh-helpres](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)

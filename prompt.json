@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-node",
+  "name": "Node.js",
+  "description": "Node.js version, shown inside a project with a package.json.",
+  "target": "segment",
+  "variable": "pr_node",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": [
+      "node"
+    ]
+  },
+  "settings": {
+    "PR_NODE_SYMBOL": {
+      "type": "string",
+      "default": "󰎙",
+      "description": "Symbol before the Node.js version."
+    },
+    "PR_NODE_MIN_WIDTH": {
+      "type": "number",
+      "default": 100,
+      "description": "Hide the segment when the terminal is narrower than this many columns."
+    }
+  },
+  "width": [
+    {
+      "below": "PR_NODE_MIN_WIDTH",
+      "variant": "hidden"
+    }
+  ],
+  "variants": [
+    {
+      "id": "version",
+      "description": "Inside a Node.js project: symbol and version in green.",
+      "sample": [
+        {
+          "text": " {PR_NODE_SYMBOL}",
+          "style": [
+            "green",
+            "bold"
+          ]
+        },
+        {
+          "text": " 22.11.0",
+          "style": [
+            "green",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No package.json up the tree, node missing, or the terminal is too narrow.",
+      "sample": []
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 0="${${(M)0:#/*}:-$PWD/$0}"
 
 : ${PR_NODE_SYMBOL:='󰎙'}
+: ${PR_NODE_MIN_WIDTH:=100}
 
 if (( $+functions[zpm] )); then
   zpm load zpm-zsh/helpers
@@ -17,7 +18,7 @@ function _pr_node() {
   pr_node=''
 
   # Skip rendering in narrow terminals; guard against unset $COLUMNS.
-  if (( ${COLUMNS:-0} < 100 )); then
+  if (( ${COLUMNS:-0} < PR_NODE_MIN_WIDTH )); then
     return 0
   fi
 

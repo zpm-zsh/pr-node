@@ -20,6 +20,12 @@ COLUMNS=120
 run_hooks
 assert_match '1\.2\.3' "$(plain "$pr_node")" 'version shown in a directory with package.json'
 
+PR_NODE_SYMBOL='%'
+run_hooks
+assert_match '%' "$(plain "$pr_node")" 'a literal % in the symbol is shown'
+assert_eq 0 "$(plain "$pr_node" | grep -c '%{')" 'a literal % does not open a prompt escape'
+PR_NODE_SYMBOL=X
+
 PR_NODE_MIN_WIDTH=200
 run_hooks
 assert_eq '' "$pr_node" 'PR_NODE_MIN_WIDTH set after load hides the segment below it'

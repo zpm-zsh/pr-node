@@ -35,7 +35,7 @@ function _pr_node() {
     _pr_node_key=$key
   fi
 
-  pr_node=" %{${c[green]}${c[bold]}%}${PR_NODE_SYMBOL}%{${c[reset]}%} %{${c[green]}${c[bold]}%}$_pr_node_version%{${c[reset]}%}"
+  pr_node=" %{${c[green]}${c[bold]}%}${PR_NODE_SYMBOL//\%/%%}%{${c[reset]}%} %{${c[green]}${c[bold]}%}$_pr_node_version%{${c[reset]}%}"
 }
 
 autoload -Uz add-zsh-hook

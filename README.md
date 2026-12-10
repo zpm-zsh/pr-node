@@ -8,8 +8,6 @@ Plugin creates a global variable with NodeJS information that can be displayed i
 PROMPT='$pr_node ...REST OF PROMPT'
 ```
 
-This plugin made to be fast. It runs in background and update information only if need.
-
 ## Installation
 
 ### This plugin depends on [zsh-helpres](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)

@@ -4,8 +4,10 @@
 0="${${(M)0:#/*}:-$PWD/$0}"
 
 : ${PR_NODE_SYMBOL:='󰎙'}
+: ${PR_NODE_MIN_WIDTH:=100}
 
 if (( $+functions[zpm] )); then
+  zpm load zpm-zsh/colors
   zpm load zpm-zsh/helpers
 fi
 
@@ -17,7 +19,7 @@ function _pr_node() {
   pr_node=''
 
   # Skip rendering in narrow terminals; guard against unset $COLUMNS.
-  if (( ${COLUMNS:-0} < 100 )); then
+  if (( ${COLUMNS:-0} < PR_NODE_MIN_WIDTH )); then
     return 0
   fi
 
@@ -33,7 +35,7 @@ function _pr_node() {
     _pr_node_key=$key
   fi
 
-  pr_node=" %{${c[green]}${c[bold]}%}${PR_NODE_SYMBOL}%{${c[reset]}%} %{${c[green]}${c[bold]}%}$_pr_node_version%{${c[reset]}%}"
+  pr_node=" %{${c[green]}${c[bold]}%}${PR_NODE_SYMBOL//\%/%%}%{${c[reset]}%} %{${c[green]}${c[bold]}%}$_pr_node_version%{${c[reset]}%}"
 }
 
 autoload -Uz add-zsh-hook

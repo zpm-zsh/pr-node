@@ -37,6 +37,9 @@
     {
       "id": "version",
       "description": "Inside a Node.js project: symbol and version in green.",
+      "when": {
+        "projects": "node"
+      },
       "sample": [
         {
           "text": "{PR_NODE_SYMBOL} ",
@@ -57,6 +60,11 @@
     {
       "id": "hidden",
       "description": "No package.json up the tree, node missing, or the terminal is too narrow.",
+      "sample": []
+    },
+    {
+      "id": "none",
+      "description": "Not a Node.js project, or node is not installed.",
       "sample": []
     }
   ]
